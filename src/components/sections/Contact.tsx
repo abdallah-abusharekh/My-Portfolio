@@ -108,7 +108,7 @@ export function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative px-6 md:px-12 lg:px-20 pb-28 md:pb-40 overflow-hidden"
+      className="relative px-5 sm:px-6 md:px-12 lg:px-20 pb-28 md:pb-40 overflow-hidden"
     >
       {/* Brand gradient background */}
       <motion.div className="absolute inset-0" style={{ scale: bgScale }}>
@@ -125,8 +125,8 @@ export function Contact() {
       >
         <SectionLabel text="Contact" />
 
-        <div className="gap-12 lg:gap-20 grid lg:grid-cols-2">
-          <div className="flex flex-col">
+        <div className="gap-10 sm:gap-12 grid grid-cols-1 lg:grid-cols-2 lg:gap-20 w-full min-w-0">
+          <div className="flex flex-col w-full min-w-0">
             <motion.h2
               className="mb-6 text-headline text-white"
               initial={{ y: 60, opacity: 0 }}
@@ -138,15 +138,14 @@ export function Contact() {
             </motion.h2>
 
             <motion.p
-              className="mb-10 text-bluegray-400"
+              className="mb-8 sm:mb-10 max-w-xl text-bluegray-400 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               Got an idea, an opportunity, a collaboration, or just want to
-              connect? <br />
-              Send me a message. I’d love to hear from you.
+              connect? Send me a message. I’d love to hear from you.
             </motion.p>
 
             {/* Contact cards, pinned to the bottom to line up with the form */}
@@ -163,12 +162,12 @@ export function Contact() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 bg-card/80 hover:bg-card-hover backdrop-blur-sm p-4 border border-border-subtle hover:border-teal/40 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-light/70 transition-colors"
+                    className="group flex items-center gap-3 sm:gap-4 bg-card/80 hover:bg-card-hover backdrop-blur-sm p-3 sm:p-4 border border-border-subtle hover:border-teal/40 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-light/70 transition-colors"
                   >
-                    <span className="flex justify-center items-center bg-bluegray-950/80 border border-border-subtle group-hover:border-teal/50 rounded-xl w-12 h-12 text-bluegray-300 group-hover:text-teal-light transition-colors shrink-0">
+                    <span className="flex justify-center items-center bg-bluegray-950/80 border border-border-subtle group-hover:border-teal/50 rounded-xl w-10 sm:w-12 h-10 sm:h-12 text-bluegray-300 group-hover:text-teal-light transition-colors shrink-0">
                       {item.icon}
                     </span>
-                    <span className="flex flex-col min-w-0">
+                    <span className="flex flex-col flex-1 min-w-0">
                       <span className="font-medium text-white text-sm">
                         {item.label}
                       </span>
@@ -188,7 +187,7 @@ export function Contact() {
           {/* Contact form */}
           <motion.form
             onSubmit={handleSubmit}
-            className="flex flex-col gap-4 w-full"
+            className="flex flex-col gap-4 w-full min-w-0"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -250,7 +249,7 @@ export function Contact() {
               <p
                 role="status"
                 aria-live="polite"
-                className={`text-sm ${
+                className={`text-sm break-words sm:max-w-xs ${
                   status === "error" ? "text-red-400" : "text-teal-light"
                 }`}
               >
@@ -269,7 +268,7 @@ export function Contact() {
               <motion.button
                 type="submit"
                 disabled={status === "sending"}
-                className="group inline-flex justify-center items-center gap-3 bg-bluegray-900/75 hover:bg-teal disabled:opacity-60 shadow-[0_0_0_rgba(115,161,177,0)] hover:shadow-[0_0_36px_rgba(115,161,177,0.32)] backdrop-blur-sm px-7 py-3.5 border border-bluegray-700 hover:border-teal-light rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-light/70 font-medium text-bluegray-300 hover:text-white text-sm transition-all duration-300 disabled:cursor-not-allowed shrink-0"
+                className="group inline-flex justify-center items-center gap-3 bg-bluegray-900/75 hover:bg-teal disabled:opacity-60 shadow-[0_0_0_rgba(115,161,177,0)] hover:shadow-[0_0_36px_rgba(115,161,177,0.32)] backdrop-blur-sm px-7 py-3.5 border border-bluegray-700 hover:border-teal-light rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-light/70 font-medium text-bluegray-300 hover:text-white text-sm transition-all duration-300 disabled:cursor-not-allowed w-full sm:w-auto shrink-0"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
