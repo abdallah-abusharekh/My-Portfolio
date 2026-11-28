@@ -4,10 +4,13 @@ import { socials } from "../../data/socials";
 import { ArrowIcon } from "../ui/ArrowIcon";
 
 const navLinks = [
+  { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#toolkit" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#work" },
+  { label: "Certifications", href: "#education" },
+  { label: "Services", href: "#services" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -79,7 +82,7 @@ export function Footer() {
           {/* Navigate */}
           <div>
             <p className="mb-6 text-label">/ Navigate</p>
-            <ul className="space-y-3">
+            <ul className="gap-x-8 gap-y-3 grid grid-rows-4 grid-flow-col">
               {navLinks.map((link) => (
                 <li key={link.label}>
                   <a

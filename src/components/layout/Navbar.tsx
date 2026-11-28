@@ -12,6 +12,7 @@ const navLinks = [
   { label: "Skills", href: "#toolkit" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#work" },
+  { label: "Certifications", href: "#education" },
 ];
 
 export function Navbar() {

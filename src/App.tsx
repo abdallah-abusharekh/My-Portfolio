@@ -7,6 +7,7 @@ import { About } from "./components/sections/About";
 import { Toolkit } from "./components/sections/Toolkit";
 import { Work } from "./components/sections/Work";
 import { Experience } from "./components/sections/Experience";
+import { Education } from "./components/sections/Education";
 import { Services } from "./components/sections/Services";
 import { Contact } from "./components/sections/Contact";
 import { ChatWidget } from "./components/chat/ChatWidget";
@@ -97,6 +98,7 @@ function App() {
         <Toolkit />
         <Experience />
         <Work />
+        <Education />
         <Services />
         <Contact />
       </main>
