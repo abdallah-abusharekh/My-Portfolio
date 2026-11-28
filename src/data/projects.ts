@@ -2,119 +2,101 @@ export type Project = {
   id: string;
   title: string;
   subtitle: string;
-  description: string;
   year: number;
-  tags: string[];
   image: string;
   imageWidth: number;
   imageHeight: number;
-  liveUrl?: string;
-  githubUrl?: string;
+  bullets: string[];
+  tags: string[];
+  links: { demo?: string; github?: string };
 };
 
 export const projects: Project[] = [
   {
     id: "meethaq",
     title: "Meethaq",
-    subtitle: "Milestone contracts and delivery platform",
-    description:
-      "Platform where freelancers and clients agree on milestone-based contracts, document every delivery, and tie each payment to the client's approval, so scope changes and payment disputes have a clear record instead of getting lost in chat.",
+    subtitle: "Milestone contracts and delivery platform for freelancers",
     year: 2026,
-    tags: [
-      "NEXT.JS",
-      "REACT",
-      "TYPESCRIPT",
-      "TAILWIND CSS",
-      "TanStack Query",
-      "RHF",
-      "ZOD",
-      "next-intl",
-      "SignalR",
-      "Recharts",
-      "Sonner",
-    ],
     image: "/projects/meethaq.webp",
     imageWidth: 1500,
     imageHeight: 712,
+    bullets: [
+      "Built the Next.js frontend for a freelancer-client platform where a milestone's payment only becomes due after the client accepts the work, covering contracts, deliveries, disputes, change requests, and per-project chat.",
+      "Proxied all API calls through server-side route handlers with HTTP-only cookie auth, added real-time notifications with SignalR, and shipped full English/Arabic support with RTL via next-intl, backed by CI (lint, type-check, build).",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "TanStack Query", "Tailwind CSS", "React Hook Form", "Zod", "next-intl", "SignalR", "Recharts"],
+    links: {},
   },
   {
     id: "academix",
     title: "Academix",
-    subtitle: "Multi-tenant school management & assessment platform",
-    description:
-      "SaaS platform that enables schools to manage students, teachers, classes, attendance, scheduling, examinations, assignments, and AI-assisted assessments from a single application. Designed for multiple schools with role-based experiences for administrators, teachers, students, and parents.",
+    subtitle: "Multi-Tenant School Management Platform",
     year: 2026,
-    tags: [
-      "NEXT.JS",
-      "REACT",
-      "TYPESCRIPT",
-      "TAILWIND CSS",
-      "PRISMA",
-      "POSTGRESQL",
-      "CLERK",
-      "RHF",
-      "ZOD",
-    ],
     image: "/projects/academix.webp",
     imageWidth: 1500,
     imageHeight: 712,
-    liveUrl: "https://academix-edu.vercel.app",
-    githubUrl: "https://github.com/academix-platform/academix",
+    bullets: [
+      "Architected an 18-module multi-tenant SaaS platform using Next.js Server Actions to eliminate separate API layers, streamline mutations, and enhance server rendering security.",
+      "Secured Admin, Teacher, and Student workflows using Clerk authentication, protected routes, and Zod schema validation via React Hook Form.",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Clerk Auth"],
+    links: {
+      demo: "https://academix-edu.vercel.app",
+      github: "https://github.com/academix-platform/academix",
+    },
   },
   {
     id: "cure-way",
     title: "Cure-Way",
-    subtitle: "Multi-vendor pharmacy delivery platform",
-    description:
-      "Multi-vendor pharmacy platform that connects customers with nearby pharmacies, allowing them to browse products, place orders, manage prescriptions, and track deliveries. The platform also provides operational dashboards for pharmacies and administrators to manage inventory, orders, and business operations.",
+    subtitle: "Multi-Vendor Pharmacy Delivery Platform",
     year: 2026,
-    tags: [
-      "NEXT.JS",
-      "REACT",
-      "TYPESCRIPT",
-      "TAILWIND CSS",
-      "Axios",
-      "TanStack Query",
-    ],
     image: "/projects/cure-way.webp",
     imageWidth: 1280,
     imageHeight: 607,
-    liveUrl: "https://cure-way.vercel.app",
-    githubUrl: "https://github.com/cure-way/cureway-platform",
+    bullets: [
+      "Developed the Pharmacy vendor dashboard across 10+ responsive routes from Figma designs, consuming 20+ REST API endpoints via TanStack Query and Axios with cross-browser testing.",
+      "Built an accessible, reusable data-table system with server-state sorting and pagination under senior code reviews, cutting repetitive code by 45% across 10+ data-heavy administrative views.",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "TanStack Query", "Axios", "Tailwind CSS"],
+    links: {
+      demo: "https://cure-way.vercel.app",
+      github: "https://github.com/cure-way/cureway-platform",
+    },
   },
   {
     id: "client-portal",
     title: "Client Portal",
     subtitle: "Role-based SaaS project management dashboard",
-    description:
-      "Project management platform designed for businesses, freelancers, and clients to collaborate through project tracking, task management, meeting scheduling, team communication, and analytics dashboards.",
     year: 2025,
-    tags: [
-      "NEXT.JS",
-      "REACT",
-      "TYPESCRIPT",
-      "TAILWIND CSS",
-      "TanStack Query",
-      "FULLCALENDAR",
-    ],
     image: "/projects/client-portal.webp",
     imageWidth: 1500,
     imageHeight: 710,
-    liveUrl: "https://client-portal-hub.vercel.app",
-    githubUrl: "https://github.com/abdallah-abusharekh/client-portal",
+    bullets: [
+      "Built a frontend-only SaaS dashboard with separate Freelancer, Client, and Admin experiences covering projects, drag-and-drop task tracking, file management, per-project chat, and analytics widgets.",
+      "Implemented a full meetings calendar (month, week, day, list), skeleton loading states, and a fully responsive layout on a feature-based structure with shared reusable components.",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Framer Motion", "FullCalendar", "dnd kit", "Recharts"],
+    links: {
+      demo: "https://client-portal-hub.vercel.app",
+      github: "https://github.com/abdallah-abusharekh/client-portal",
+    },
   },
   {
     id: "pizzana",
     title: "Pizzana",
-    subtitle: "Pizza restaurant ordering app built with React & Redux",
-    description:
-      "Full-featured restaurant site with a responsive marketing homepage, live menu display, and an ordering flow including cart management, delivery address geocoding, and user session handling - built to practice Redux state management, API integration, and component architecture with React and Tailwind CSS.",
+    subtitle: "Responsive restaurant landing page",
     year: 2026,
-    tags: ["REACT", "VITE", "REDUX", "TAILWIND CSS"],
     image: "/projects/pizzana.webp",
     imageWidth: 1500,
     imageHeight: 716,
-    liveUrl: "https://pizzana-app.vercel.app/",
-    githubUrl: "https://github.com/abdallah-abusharekh/Pizzana",
+    bullets: [
+      "Built a responsive restaurant site with an interactive hero, menu highlights, and locations and hours, using Framer Motion for page animations across desktop, tablet, and mobile.",
+      "Structured the app by feature with Redux Toolkit for state and React Router for navigation, with ESLint and Prettier enforcing code quality.",
+    ],
+    tags: ["React", "Vite", "Redux Toolkit", "React Router", "Framer Motion", "Tailwind CSS"],
+    links: {
+      demo: "https://pizzana-app.vercel.app/",
+      github: "https://github.com/abdallah-abusharekh/Pizzana",
+    },
   },
 ];

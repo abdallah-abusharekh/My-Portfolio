@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 import { siGithub } from "simple-icons";
 import { SectionLabel } from "../ui/SectionLabel";
 import { TechTag } from "../ui/TechTag";
-import { ReadMore, mobileClamp } from "../ui/ReadMore";
-import { projects, Project } from "../../data/projects";
+import { ReadMore } from "../ui/ReadMore";
+import { projects, type Project } from "../../data/projects";
 
 const ArrowIcon = () => (
   <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -68,9 +68,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </div>
 
             <div className="flex items-center gap-3 mt-1 shrink-0">
-              {project.githubUrl ? (
+              {project.links.github ? (
                 <motion.a
-                  href={project.githubUrl}
+                  href={project.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open ${project.title} GitHub repository`}
@@ -88,14 +88,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                     <path d={siGithub.path} fill="currentColor" />
                   </svg>
                 </motion.a>
-              ) : null}{" "}
-              {project.liveUrl ? (
+              ) : null}
+              {project.links.demo ? (
                 <motion.a
-                  href={project.liveUrl}
+                  href={project.links.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open ${project.title} live demo`}
-                  title="Live demo"
+                  aria-label={`Open ${project.title} demo`}
+                  title="Demo"
                   className="text-[#666] hover:text-white transition-colors duration-200"
                   whileHover={{ x: 3, y: -3 }}
                   transition={{ duration: 0.2 }}
@@ -106,13 +106,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </div>
           </div>
 
-          <ReadMore>
+          <ReadMore buttonClassName="pl-6">
             {(expanded) => (
-              <p
-                className={`max-w-xl text-[#fafafa]/80 text-sm leading-relaxed ${mobileClamp(expanded)}`}
-              >
-                {project.description}
-              </p>
+              <ul className="space-y-2 max-w-xl">
+                {project.bullets.map((bullet, bulletIndex) => (
+                  <li
+                    key={bulletIndex}
+                    className={`items-start gap-3 text-[#fafafa]/80 text-sm leading-relaxed ${expanded || bulletIndex === 0 ? "flex" : "hidden sm:flex"}`}
+                  >
+                    <span className="mt-0.5 font-mono text-[#8f8f8f] text-xs shrink-0">-</span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
             )}
           </ReadMore>
         </div>
