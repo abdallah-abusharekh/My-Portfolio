@@ -54,19 +54,19 @@ export function Services() {
               </h3>
 
               {/* Description */}
-              <p className="z-10 relative text-[#fafafa]/80 group-hover:text-bluegray-400 text-sm leading-relaxed transition-colors duration-300">
+              <p className="z-10 relative text-[#fafafa]/80 group-hover:text-bluegray-400 text-base leading-relaxed transition-colors duration-300">
                 {service.description}
               </p>
 
               {/* Features */}
               <ul className="z-10 relative space-y-2 mt-auto pt-2">
-                {service.features.map((feature) => (
+                {service.bullets.map((bullet) => (
                   <li
-                    key={feature}
-                    className="flex items-start text-[#fafafa]/50 group-hover:text-bluegray-300 text-sm transition-colors duration-300"
+                    key={bullet}
+                    className="flex items-start text-[#fafafa]/50 group-hover:text-bluegray-300 text-base transition-colors duration-300"
                   >
                     <DotIcon />
-                    {feature}
+                    {bullet}
                   </li>
                 ))}
               </ul>
