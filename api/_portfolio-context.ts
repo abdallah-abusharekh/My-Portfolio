@@ -1,6 +1,7 @@
 // The leading underscore keeps Vercel from exposing this file as an endpoint.
 // Portfolio facts are generated from the same data used by the website.
 import { experiences } from "../src/data/experience.js";
+import { education } from "../src/data/education.js";
 import { profile } from "../src/data/profile.js";
 import { projects } from "../src/data/projects.js";
 import { skillCategories } from "../src/data/skills.js";
@@ -19,27 +20,49 @@ const skills = skillCategories
 const services = profile.services
   .map(
     (service, index) =>
-      `${index + 1}. ${service.title}: ${service.description} ${service.features.join(". ")}.`,
+      `${index + 1}. ${service.title}: ${service.description} ${service.bullets.join(". ")}.`,
   )
   .join("\n");
 
 const experience = experiences
   .map(
     (job) =>
-      `- ${job.title}, ${job.company} (${job.location}), ${job.period}\n  - ${job.highlights.join("\n  - ")}`,
+      `- ${job.title}, ${job.company}${job.location ? ` (${job.location})` : ""}, ${job.dateRange}\n  - ${job.bullets.join("\n  - ")}`,
   )
   .join("\n");
 
 const projectFacts = projects
   .map((project) => {
     const links = [
-      project.liveUrl && `Live: ${project.liveUrl}`,
-      project.githubUrl && `Code: ${project.githubUrl}`,
+      project.links.demo && `Demo: ${project.links.demo}`,
+      project.links.github && `Code: ${project.links.github}`,
     ]
       .filter(Boolean)
       .join("\n  - ");
 
-    return `- ${project.title} (${project.year}): ${project.subtitle}. ${project.description} Stack: ${project.tags.join(", ")}.${links ? `\n  - ${links}` : " No public links."}`;
+    return `- ${project.title} (${project.year}): ${project.subtitle}\n  - ${project.bullets.join("\n  - ")}\n  - Stack: ${project.tags.join(", ")}.${links ? `\n  - ${links}` : " No public links."}`;
+  })
+  .join("\n");
+
+const educationFacts = education
+  .map((item) => {
+    const category = {
+      degree: "Degree",
+      program: "Program certificate",
+      ai: "AI certificate",
+      language: "Language certificate",
+    }[item.category];
+    const title = item.category === "degree"
+      ? `Bachelor Degree in ${item.title}`
+      : item.title;
+    const details = [item.issuer, item.location, item.date]
+      .filter(Boolean)
+      .join(" | ");
+    const link = item.credentialType === "verify"
+      ? item.credentialUrl && `Verify: ${item.credentialUrl}`
+      : item.pdfUrl && `PDF: ${item.pdfUrl}`;
+
+    return `- ${category}: ${title}${details ? ` (${details})` : ""}${link ? `\n  - ${link}` : ""}`;
   })
   .join("\n");
 
@@ -48,7 +71,7 @@ const mostRecentProject = projects.find((project) => project.id === "meethaq");
 const portfolioFacts = `
 ## About me
 - Name: ${profile.name}
-- Role: ${profile.role}, a full-stack developer with a strong front-end focus
+- Role: ${profile.role}, a front-end focused engineer comfortable owning full-stack work when needed
 - Location: ${profile.location}
 - Coding since ${profile.createdSince}
 - Availability: ${profile.availability}
@@ -63,6 +86,9 @@ ${services}
 
 ## Experience
 ${experience}
+
+## Education & Certifications
+${educationFacts}
 
 ## Projects
 ${projectFacts}
