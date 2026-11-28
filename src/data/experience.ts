@@ -3,50 +3,63 @@ export type Experience = {
   title: string;
   company: string;
   location: string;
-  period: string;
-  startYear: number;
-  endYear: number | null;
-  description?: string;
-  highlights: string[];
+  dateRange: string;
+  bullets: string[];
 };
 
 export const experiences: Experience[] = [
   {
+    id: "taqat-software-engineering-intern",
+    title: "Software Engineering Intern",
+    company: "Taqat – CodeMap Training Program",
+    location: "Onsite",
+    dateRange: "Sep 2026 – Nov 2026",
+    bullets: [
+      "Led a 7-member cross-functional team (AI, backend, frontend); authored the technical SRS, managed Agile sprints, and conducted code reviews.",
+      "Owned frontend engineering in Next.js, delivering accessible interfaces integrated with Nest.js APIs and Python/FastAPI AI guidance services.",
+    ],
+  },
+  {
     id: "masar-frontend-developer",
     title: "Frontend Developer",
-    company: "Masar",
-    location: "Startup MVP Bootcamp",
-    period: "Aug 2026 - Sep 2026",
-    startYear: 2026,
-    endYear: 2026,
-    highlights: [
+    company: "Masar - Startup MVP Bootcamp",
+    location: "Remote",
+    dateRange: "Aug 2026 – Sep 2026",
+    bullets: [
       "Built and shipped a production-ready MVP in 8 weeks with a four-person cross-functional team. Worked in weekly delivery cycles with team reviews, aligning design and engineering and cutting scope to ship the core flow first.",
       "Owned the front-end of Meethaq, designing a scalable, feature-based architecture with clean separation of concerns and efficient data handling, and building against API contracts agreed with the backend team.",
     ],
   },
   {
-    id: "gaza-sky-geeks-frontend-engineer",
-    title: "Frontend Engineer",
-    company: "Gaza Sky Geeks",
-    location: "Code2Career Program",
-    period: "Jun 2025 - Mar 2026",
-    startYear: 2025,
-    endYear: 2026,
-    highlights: [
-      "Shipped responsive, pixel-perfect dashboard pages from Figma across multiple mentored projects, owning features from design handoff through code review to merge. Applied composition patterns and server-state management to keep UI consistent and data handling predictable as projects grew.",
-      "Took part in weekly code reviews and mentorship sessions with senior developers, applying feedback iteratively to strengthen component architecture and code quality. Collaborated through a shared Git workflow of feature branches, pull requests, and review-driven merges.",
+    id: "areisto-full-stack-intern",
+    title: "Full-Stack Intern",
+    company: "Areisto Software",
+    location: "Hybrid",
+    dateRange: "Dec 2025 – Feb 2026",
+    bullets: [
+      "Contributed to an internal management system in Next.js, using both SSR and CSR strategies to optimize data fetching and page performance across 10+ application modules.",
+      "Kept UI components, data-fetching logic, and business rules strictly separated, keeping the codebase maintainable and scalable.",
     ],
   },
   {
     id: "gaza-sky-geeks-react-developer",
     title: "React Developer",
-    company: "Gaza Sky Geeks",
-    location: "Advanced React Bootcamp",
-    period: "Jan 2026 - Feb 2026",
-    startYear: 2026,
-    endYear: 2026,
-    highlights: [
-      "Led a team of 4 developers through an advanced React deep-dive covering feature-based architecture, TanStack Query, design patterns, and performance techniques like lazy loading and code splitting, in a shared codebase with a branch-and-PR workflow.",
+    company: "Gaza Sky Geeks - Advanced React Bootcamp",
+    location: "",
+    dateRange: "Jan 2026 – Feb 2026",
+    bullets: [
+      "Led a team of 4 in an advanced React deep-dive covering feature-based architecture, TanStack Query, and performance techniques like lazy loading and code splitting, in a shared branch-and-PR workflow.",
+    ],
+  },
+  {
+    id: "gaza-sky-geeks-frontend-engineer",
+    title: "Frontend Engineer",
+    company: "Gaza Sky Geeks - Code2Career",
+    location: "Remote",
+    dateRange: "Jun 2025 – Mar 2026",
+    bullets: [
+      "Shipped responsive, pixel-perfect dashboard pages from Figma, applying composition patterns and server-state management, with weekly code reviews and mentorship from senior developers.",
+      "Participated in weekly code reviews and technical mentorship with senior developers, strengthening component architecture and maintaining clean code quality through a shared, review-driven Git workflow.",
     ],
   },
 ];
