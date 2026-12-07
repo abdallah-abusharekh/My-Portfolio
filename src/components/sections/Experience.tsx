@@ -74,7 +74,7 @@ export function Experience() {
           viewport={{ once: true, margin: "0px 0px -60px 0px" }}
           transition={{ duration: reduceMotion ? 0 : 0.8, ease: [0.215, 0.61, 0.355, 1.0] }}
         >
-          Where I've worked
+          Where I’ve made an impact
         </motion.h2>
 
         <div className="relative">
