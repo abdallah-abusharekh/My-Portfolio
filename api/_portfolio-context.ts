@@ -48,8 +48,10 @@ const educationFacts = education
   .map((item) => {
     const category = {
       degree: "Degree",
-      program: "Program certificate",
-      ai: "AI certificate",
+      training: "Training certificate",
+      bootcamp: "Bootcamp certificate",
+      awards: "Award",
+      ai: "Course certificate",
       language: "Language certificate",
     }[item.category];
     const title = item.category === "degree"

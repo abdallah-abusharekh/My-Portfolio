@@ -1,6 +1,6 @@
 export type EducationItem = {
   id: string;
-  category: "degree" | "program" | "ai" | "language";
+  category: "degree" | "training" | "bootcamp" | "awards" | "ai" | "language";
   title: string;
   issuer?: string;
   location?: string;
@@ -23,7 +23,7 @@ export const education: EducationItem[] = [
   },
   {
     id: "codemap",
-    category: "program",
+    category: "training",
     title: "CodeMap Training Program",
     issuer: "Taqat",
     date: "Nov 2026",
@@ -35,7 +35,7 @@ export const education: EducationItem[] = [
   },
   {
     id: "startup-mvp",
-    category: "program",
+    category: "bootcamp",
     title: "Startup MVP Bootcamp",
     issuer: "Masar",
     date: "Oct 2026",
@@ -46,7 +46,7 @@ export const education: EducationItem[] = [
   },
   {
     id: "code2career",
-    category: "program",
+    category: "training",
     title: "Code2Career",
     issuer: "Gaza Sky Geeks",
     date: "Mar 2026",
@@ -57,19 +57,19 @@ export const education: EducationItem[] = [
   },
   {
     id: "khireej-qader",
-    category: "program",
+    category: "training",
     title: "Khireej Qader Program",
     issuer: "Areisto Software",
     date: "Feb 2026",
     image: "/certificates/areisto-khireej-qader.webp",
     imageAlt:
-      "Certificate of completion, Areisto Software Khireej Qader Program, Mar 2026",
+      "Certificate of completion, Areisto Software Khireej Qader Program, Feb 2026",
     pdfUrl: "/certificates/pdf/areisto-khireej-qader.pdf",
     credentialType: "file",
   },
   {
     id: "advanced-react",
-    category: "program",
+    category: "bootcamp",
     title: "Advanced React Bootcamp",
     issuer: "Gaza Sky Geeks",
     date: "Jan 2026",
@@ -77,6 +77,17 @@ export const education: EducationItem[] = [
     imageAlt:
       "Certificate of completion, Gaza Sky Geeks Advanced React Bootcamp, Jan 2026",
     pdfUrl: "/certificates/pdf/gaza-sky-geeks-advanced-react.pdf",
+    credentialType: "file",
+  },
+  {
+    id: "aspire-leaders-program",
+    category: "awards",
+    title: "2026 Aspire Leaders Program",
+    issuer: "Aspire Institute",
+    date: "Dec 2026",
+    image: "/certificates/aspire-leaders-program.webp",
+    imageAlt: "Certificate of completion for the 2026 Aspire Leaders Program",
+    pdfUrl: "/certificates/pdf/aspire-leaders-program.pdf",
     credentialType: "file",
   },
   {
