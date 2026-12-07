@@ -1,5 +1,12 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { useRef, type PointerEvent } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import {
   siFacebook,
   siGithub,
@@ -53,6 +60,11 @@ function SocialIconLink({ social }: { social: (typeof socials)[number] }) {
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const pointerOffset = useMotionValue(0);
+  const spotlightOpacity = useMotionValue(0);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
@@ -63,17 +75,55 @@ export function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   const springConfig = { stiffness: 100, damping: 30, restDelta: 0.001 };
+  const pointerSpringConfig = { stiffness: 160, damping: 24, restDelta: 0.001 };
   const softwareYSpring = useSpring(softwareY, springConfig);
+  const spotlightX = useSpring(pointerX, pointerSpringConfig);
+  const spotlightY = useSpring(pointerY, pointerSpringConfig);
+  const spotlightOpacitySpring = useSpring(spotlightOpacity, pointerSpringConfig);
+  const softwareX = useSpring(
+    useTransform(pointerOffset, [-1, 1], [16, -16]),
+    pointerSpringConfig,
+  );
+  const engineerX = useSpring(
+    useTransform(pointerOffset, [-1, 1], [-16, 16]),
+    pointerSpringConfig,
+  );
+
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (shouldReduceMotion || event.pointerType !== "mouse") return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set(event.clientX - bounds.left);
+    pointerY.set(event.clientY - bounds.top);
+    pointerOffset.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 2);
+    spotlightOpacity.set(1);
+  };
+
+  const handlePointerLeave = () => {
+    spotlightOpacity.set(0);
+    pointerOffset.set(0);
+  };
 
   return (
     <section
       ref={containerRef}
       id="hero"
       className="relative flex flex-col justify-between min-h-screen overflow-hidden"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
     >
       {/* Nav spotlight */}
       <div className="top-[-11rem] left-1/2 z-0 absolute bg-[radial-gradient(ellipse_at_center,_rgba(155,194,207,0.38)_0%,_rgba(115,161,177,0.22)_32%,_rgba(71,80,89,0.08)_58%,_transparent_74%)] blur-2xl w-[min(46rem,125vw)] h-[25rem] -translate-x-1/2 pointer-events-none" />
       <div className="top-0 left-1/2 z-0 absolute bg-[linear-gradient(180deg,_rgba(155,194,207,0.18)_0%,_rgba(115,161,177,0.11)_34%,_rgba(115,161,177,0)_78%)] blur-xl w-[min(30rem,82vw)] h-[24rem] -translate-x-1/2 pointer-events-none [clip-path:polygon(42%_0,_58%_0,_78%_100%,_22%_100%)]" />
+      <motion.div
+        aria-hidden="true"
+        className="top-0 left-0 z-10 absolute -ml-[19rem] -mt-[19rem] bg-[radial-gradient(circle,_rgba(155,194,207,0.3)_0%,_rgba(115,161,177,0.12)_42%,_transparent_72%)] blur-2xl rounded-full w-[38rem] h-[38rem] pointer-events-none"
+        style={{
+          x: spotlightX,
+          y: spotlightY,
+          opacity: spotlightOpacitySpring,
+        }}
+      />
 
       {/* Radial vignette */}
       <div className="z-10 absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_40%,_#0a0a0a_100%)] pointer-events-none" />
@@ -118,7 +168,7 @@ export function Hero() {
         <div className="overflow-hidden">
           <motion.h1
             className="text-display text-white leading-none select-none"
-            style={{ y: softwareYSpring }}
+            style={{ x: softwareX, y: softwareYSpring }}
             initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{
@@ -135,7 +185,7 @@ export function Hero() {
         <div className="overflow-hidden">
           <motion.p
             className="text-[#2a2a2a] text-display leading-none select-none"
-            style={{ y: engineerY }}
+            style={{ x: engineerX, y: engineerY }}
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{
