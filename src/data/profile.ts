@@ -10,7 +10,7 @@ export const profile = {
   initials: "AA",
   role: "Software Engineer",
   location: "Palestine, PS",
-  year: 2026,
+  year: 2027,
   createdSince: 2023,
   email: "abdallahabusharekh66@gmail.com",
   availability: "Available for new opportunities",
