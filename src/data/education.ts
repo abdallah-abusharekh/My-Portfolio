@@ -86,9 +86,11 @@ export const education: EducationItem[] = [
     issuer: "Aspire Institute",
     date: "Dec 2026",
     image: "/certificates/aspire-leaders-program.webp",
-    imageAlt: "Certificate of completion for the 2026 Aspire Leaders Program",
-    pdfUrl: "/certificates/pdf/aspire-leaders-program.pdf",
-    credentialType: "file",
+    imageAlt:
+      "Aspire Institute certificate for Abdallah Abusharekh completing the 2026 Aspire Leaders Program",
+    credentialUrl:
+      "https://engage.aspireleaders.org/share/certificate/did:rcw:62f2799a-3197-4fe7-8139-7b60f7d5855a",
+    credentialType: "verify",
   },
   {
     id: "claude-code-action",
